@@ -52,20 +52,17 @@
   padding-top: 52px !important;
 }
 [class*="chatlist-module__tab"]::before {
-  content: "MomoTalk";
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 44px;
-  display: flex;
-  align-items: center;
-  padding-left: 52px;
-  background: var(--mt-pink) url("/momotalk/logo.jpg") no-repeat 10px center / 34px 34px;
-  color: #fff;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: .5px;
+  background-color: var(--mt-pink);
+  background-image: url("/momotalk/peach.png"), url("/momotalk/wordmark.png");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 14px center, 50px center;
+  background-size: auto 28px, auto 22px;
 }
 
 /* フォルダタブ（すべて/友だち/グループ…） */
@@ -183,4 +180,73 @@
 /* トークを開いてないときの右側 */
 [class*="chatroom-module__start_chat_box"] {
   background-color: var(--mt-room-bg) !important;
+}
+
+/* 新しいトークを作るボタン（右下の丸） */
+[class*="createChatButton-module__button_create"] {
+  background: var(--mt-pink) !important;
+}
+
+/* タブの「新着」の点 */
+[class*="folderTab-module__tab_item"][data-state="new"]::before,
+[class*="profileImage-module__thumbnail_wrap"][data-state="new"]::before {
+  background-color: var(--mt-badge) !important;
+}
+
+/* トークを開いてないときのLINEロゴ → MomoTalkロゴ */
+[class*="chatroom-module__start_chat_box"] [class*="chatroom-module__icon"] {
+  display: none !important;
+}
+[class*="chatroom-module__start_chat_box"]::before {
+  content: "";
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto;
+  border-radius: 24px;
+  background: url("/momotalk/logo.jpg") no-repeat center / cover;
+  opacity: .9;
+}
+
+/* ---------- ログイン画面 ---------- */
+[class*="loginPage-module__page_login"] {
+  background-color: #fff;
+}
+[class*="loginPage-module__icon_logo"] {
+  display: none !important;
+}
+[class*="loginPage-module__title"] {
+  width: 120px;
+  height: 120px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 26px;
+  background: url("/momotalk/logo.jpg") no-repeat center / cover;
+  box-shadow: 0 4px 14px #fb94a966;
+}
+[class*="loginForm-module__input_group"] {
+  border-color: #f6c3ce !important;
+  border-radius: 8px !important;
+}
+[class*="loginForm-module__input"]:focus {
+  outline: 2px solid var(--mt-pink);
+  outline-offset: -2px;
+}
+[class*="loginForm-module__button_login"] {
+  background-color: var(--mt-pink) !important;
+  border-color: var(--mt-pink) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+}
+[class*="loginForm-module__button_login"]:disabled {
+  background-color: #f6c3ce !important;
+  border-color: #f6c3ce !important;
+}
+[class*="loginPage-module__login_qr_area"] {
+  border-left-color: #f6c3ce !important;
+}
+[class*="loginQr-module__title"] {
+  color: var(--mt-text) !important;
+  font-weight: 700;
 }
