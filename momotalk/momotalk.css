@@ -1,0 +1,186 @@
+/* =========================================================
+   MomoTalk風テーマ for LINE Chrome拡張 (自分用)
+   - クラス名の末尾ハッシュはLINEの更新で変わるので
+     [class*="モジュール名__要素名"] で指定している
+   - 色を変えたいときは :root の変数だけいじればOK
+   ========================================================= */
+
+:root {
+  --mt-pink: #fb94a9;          /* ヘッダーのピンク */
+  --mt-pink-light: #ffe4ea;    /* 選択中の行など */
+  --mt-bg: #f3f7f8;            /* リストの背景 */
+  --mt-room-bg: #ffffff;       /* トーク画面の背景 */
+  --mt-student: #4c5b6f;       /* 相手の吹き出し（紺） */
+  --mt-sensei: #4a8ac6;        /* 自分の吹き出し（青） */
+  --mt-text: #2d3a4b;          /* 名前などの文字色 */
+  --mt-sub: #6b7a8c;           /* 薄い文字 */
+  --mt-badge: #ff4f1f;         /* 未読バッジ */
+  --mt-line: #dfe6ea;          /* 区切り線 */
+}
+
+/* ---------- 左端のメニュー（gnb） ---------- */
+[class*="gnb-module__gnb"] {
+  background-color: var(--mt-pink) !important;
+}
+[class*="gnb-module__button_action"] {
+  color: #ffffffb3 !important;
+}
+[class*="gnb-module__button_action"][aria-current="page"],
+[class*="gnb-module__button_action"][aria-selected="true"],
+[class*="gnb-module__button_action"]:hover {
+  color: #fff !important;
+}
+[class*="gnb-module__badge"] {
+  background-color: var(--mt-badge) !important;
+  border-radius: 4px !important;
+}
+
+/* ---------- トーク一覧 ---------- */
+[class*="chatlist-module__chatlist_wrap"],
+[class*="chatlist-module__chatlist_inner"],
+[class*="chatlist-module__tab"] {
+  background-color: var(--mt-bg) !important;
+}
+
+/* 検索欄の上にMomoTalkヘッダーを出す */
+[class*="chatlist-module__search_box"] {
+  background-color: var(--mt-bg) !important;
+}
+[class*="chatlist-module__tab"] {
+  border-bottom: 1px solid var(--mt-line) !important;
+  position: relative;
+  padding-top: 52px !important;
+}
+[class*="chatlist-module__tab"]::before {
+  content: "MomoTalk";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding-left: 52px;
+  background: var(--mt-pink) url("/momotalk/logo.jpg") no-repeat 10px center / 34px 34px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+/* フォルダタブ（すべて/友だち/グループ…） */
+[class*="folderTab-module__tab_item"] {
+  color: var(--mt-sub) !important;
+}
+[class*="folderTab-module__tab_item"][aria-selected="true"] {
+  color: var(--mt-text) !important;
+}
+[class*="folderTab-module__tab_item"][aria-selected="true"]::after {
+  border-bottom-color: var(--mt-pink) !important;
+  border-bottom-width: 3px !important;
+}
+[class*="folderTab-module__button_option"]::before {
+  background: linear-gradient(90deg, #f3f7f880, var(--mt-bg) 30%) !important;
+}
+
+/* 一覧の各行 */
+[class*="chatlistItem-module__chatlist_item"] {
+  border-bottom: 1px solid var(--mt-line);
+}
+[class*="chatlistItem-module__chatlist_item"][aria-current="true"] button[role="link"] {
+  background-color: var(--mt-pink-light) !important;
+}
+[class*="chatlistItem-module__chatlist_item"]:not([aria-current="true"]):hover button[role="link"] {
+  background-color: #ffffff !important;
+}
+[class*="chatlistItem-module__title_box"] {
+  color: var(--mt-text) !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+}
+[class*="chatlistItem-module__description"] [class*="chatlistItem-module__text"] {
+  color: var(--mt-sub) !important;
+}
+[class*="chatlistItem-module__date"] {
+  color: var(--mt-sub) !important;
+}
+
+/* 未読バッジ：MomoTalkの赤オレンジの四角 */
+[class*="chatlistItem-module__message_count"] {
+  background-color: var(--mt-badge) !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  min-width: 22px !important;
+  height: 22px !important;
+}
+
+/* ---------- トーク画面 ---------- */
+[class*="chatroom-module__chatroom"] {
+  background-color: var(--mt-room-bg) !important;
+  border-left: 1px solid var(--mt-line) !important;
+}
+[class*="chatroomHeader-module__header"] {
+  background-color: var(--mt-pink) !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+[class*="chatroomHeader-module__name"],
+[class*="chatroomHeader-module__member_count"] {
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+[class*="chatroomHeader-module__button_alarm"],
+[class*="chatroomHeader-module__button_popup"],
+[class*="chatroomHeader-module__button_more"] {
+  color: #ffffffcc !important;
+}
+
+/* 名前（吹き出しの上） */
+[class*="username-module__username"] {
+  color: var(--mt-text) !important;
+  font-weight: 700 !important;
+}
+
+/* 相手の吹き出し：紺 */
+[class*="textMessageContent-module__content_wrap"] {
+  background-color: var(--mt-student) !important;
+  border-radius: 8px !important;
+}
+[class*="textMessageContent-module__text"] {
+  color: #fff !important;
+}
+[class*="textMessageContent-module__text"] a,
+[class*="textMessageContent-module__text"] .mention {
+  color: #bfe0ff !important;
+}
+
+/* 自分の吹き出し：青 */
+[class*="message"][data-direction="reverse"] [class*="textMessageContent-module__content_wrap"] {
+  background-color: var(--mt-sensei) !important;
+}
+
+/* 吹き出しのしっぽを四角っぽく */
+[class*="textMessageContent-module__content_wrap"]::before {
+  top: 10px !important;
+}
+
+/* 日付などのシステムメッセージ */
+[class*="systemMessage-module__text"] {
+  background-color: #e9eef2 !important;
+  color: var(--mt-sub) !important;
+  border-radius: 4px !important;
+}
+
+/* 入力欄 */
+[class*="chatroomEditor-module__editor_area"] {
+  border-top: 2px solid var(--mt-pink) !important;
+}
+[class*="chatroomEditor-module__textarea"] {
+  background-color: #fff !important;
+  color: var(--mt-text) !important;
+}
+
+/* トークを開いてないときの右側 */
+[class*="chatroom-module__start_chat_box"] {
+  background-color: var(--mt-room-bg) !important;
+}
